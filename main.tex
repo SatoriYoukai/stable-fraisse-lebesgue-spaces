@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={The stable Fra\"iss\'e property of Lebesgue spaces}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Emb}{\operatorname{Emb}}
+\title{The stable Fra\"iss\'e property of Lebesgue spaces}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among the real or complex spaces $L_p[0,1]$, $1\le p<\infty$, only
+$L_2$ is stable Fra\"iss\'e. This answers Problem~4.13 of Cabello
+S\'anchez, Ferenczi and Randrianantoanina. For $p\ne2$ and $d>1$,
+the supremal operator norm distance between the isometry group orbits
+of two linear embeddings of a common finite-dimensional subspace with
+norm bounds $[d^{-1},d]$ is $2^{1/p}d$. Fixing one embedding to be the
+inclusion gives $(1+d^p)^{1/p}$. For every $r<2^{1/p}$ the latter
+distance can exceed $r$ in dimension $n$ even with $d-1$ exponentially
+small in $n$. We construct two families of sparse sign vectors that
+give almost identical norms while every vector in one family has
+little support in common with every vector in the other.
+\end{abstract}
+
+\section{The orbit distance}
+
+Fix $\F=\R$ or $\mathbb C$ and let $X=L_p([0,1],\lambda;\F)$ with
+Lebesgue measure and $1\le p<\infty$. Let $G$ be the group of
+surjective $\F$-linear isometries of $X$. For a finite-dimensional
+subspace $E\subset X$, let $i_E$ be the inclusion and let
+$\Emb_d(E,X)$ consist of the $\F$-linear maps $T:E\to X$ such that
+\[
+ d^{-1}\norm{x}_p\le\norm{Tx}_p\le d\norm{x}_p
+ \qquad(x\in E),\qquad d\ge1.
+\]
+Write $\norm{\cdot}$ for the operator norm. Since $G$ acts by
+isometries, the distance between the orbits of two linear maps
+$T,U:E\to X$ is
+\[
+ \Delta(T,U)=\inf_{g\in G}\norm{gT-U}.
+\]
+We study the two suprema
+\[
+ D_p(d)=\sup_{E,T,U}\Delta(T,U),\qquad
+ I_p(d)=\sup_{E,T}\Delta(T,i_E),
+\]
+where $T,U\in\Emb_d(E,X)$ and $E$ runs over all such subspaces.
+
+The space $X$ is stable Fra\"iss\'e if for every $\varepsilon>0$
+there exists $\delta>0$ such that for every $E$ and every
+$T,U\in\Emb_{1+\delta}(E,X)$ there is $g\in G$ satisfying
+$\norm{gT-U}\le\varepsilon$ \cite[pp.~408, 440, 442]{CFR}.
+Equivalently, $D_p(d)\to0$ as $d\downarrow1$.
+Indeed, to pass from the infimum to an actual $g$, use the bound
+$D_p(d)<\varepsilon$. The ordinary Fra\"iss\'e property allows
+$\delta$ to depend also on $\dim E$.
+
+\begin{theorem}\label{thm:main}
+Over either field, for $p\ne2$ and $d>1$ one has
+\begin{equation}\label{eq:sharp}
+ D_p(d)=2^{1/p}d,\qquad I_p(d)=(1+d^p)^{1/p}.
+\end{equation}
+These formulas hold also at $d=1$ for even integers $p\ge4$.
+If $p$ is not an even integer, $D_p(1)=I_p(1)=0$.
+For every $d\ge1$,
+\[
+ D_2(d)=d-d^{-1},\qquad I_2(d)=d-1.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:rate}
+Let $p\ne2$ and $r<2^{1/p}$. There exists $c>0$ such that for
+every sufficiently large $n$ there are an $n$-dimensional subspace
+$E\subset X$ and $T\in\Emb_{1+\exp(-cn)}(E,X)$ with
+$\Delta(T,i_E)>r$. If $p$ is not an even integer, these maps satisfy
+\[
+ \inf_{J\in\Emb_1(E,X)}\norm{T-J}>r .
+\]
+\end{theorem}
+
+Thus the answer to \cite[Problem~4.13]{CFR} is negative for each
+exponent in the question other than $2$, as listed in the restatement
+\cite[Problem~5.25]{CFR}. Theorem~\ref{thm:main} at
+$d=1$ for non-even $p$ follows from the ordinary Fra\"iss\'e theorem
+of Ferenczi, L\'opez-Abad, Mbombo and Todorcevic
+\cite[Theorem~4.1]{FLMT}, applied to two exact embeddings with
+arbitrarily small tolerance. In particular, for these $p$ and each $E$,
+the orbit of $i_E$ is dense in $\Emb_1(E,X)$. Consequently
+\begin{equation}\label{eq:exact}
+ \Delta(T,i_E)=\inf_{g\in G}\norm{T-g^{-1}i_E}
+              =\inf_{J\in\Emb_1(E,X)}\norm{T-J}.
+\end{equation}
+This explains the last assertion of Theorem~\ref{thm:rate}.
+
+There is a dimension-independent stability theorem for the special
+domains $\ell_p^n$ \cite[Proposition~3.7 and Theorem~3.8]{FLMT}.
+In a different direction, Godefroy, Kalton and Li
+\cite[Theorem~V.1]{GKL} constructed a fixed infinite-dimensional
+subspace of real $L_1$ with embeddings of arbitrarily small distortion
+at distance at least $1/2$ from every isometric embedding into $L_1$.
+A restriction argument would require a single finite-dimensional
+restriction that works simultaneously against all comparison maps.
+We construct the finite-dimensional domains directly.
+
+The key is to approximate the $p$th power of a norm on $\F^n$ twice
+by weighted sums of $|f|^p$ for sparse linear forms $f$. The supports of
+any two forms from opposite sums have small intersection. To realize
+each sum in $L_p$, assign each form its own subinterval. An ambient
+isometry can change where a form occurs and multiply it by a scalar.
+For $p\ne2$, almost every point still carries at most one form. This gives a lower
+bound on the sum of the $p$th powers of the errors on the $n$
+coordinate vectors, independently of the isometry.
+
+\section{Upper bounds and the Hilbert case}
+
+For any two linear maps $T,U:E\to X$ with $E$ finite-dimensional,
+\begin{equation}\label{eq:upper}
+ \Delta(T,U)\le\big(\norm{T}^p+\norm{U}^p\big)^{1/p}.
+\end{equation}
+To see this, fix $\epsilon>0$. Choose $0<t<1/2$ so that, uniformly
+for $\norm{x}_p\le1$,
+\[
+ \norm{\mathbf 1_{[1-t,1]}Tx}_p\le\epsilon,\qquad
+ \norm{\mathbf 1_{[0,t]}Ux}_p\le\epsilon .
+\]
+The bounds follow from absolute continuity of the integrals and finite
+$\epsilon/2$-nets in the two compact images of the unit ball, since
+restriction is contractive. Let $\phi$ be the increasing piecewise
+affine bijection of $[0,1]$ with nodes $(0,0),(t,1-t),(1,1)$.
+Then $gf=(\phi')^{1/p}(f\circ\phi)$ is an onto isometry by change of
+variables, with inverse given by the same rule for $\phi^{-1}$.
+After discarding the two small pieces, the images under $gT$ and $U$
+are supported on opposite sides of $t$. Their difference therefore
+has norm at most $(\norm{T}^p+\norm{U}^p)^{1/p}$ on the unit ball.
+The discarded terms cost at most $2\epsilon$. Letting $\epsilon$ tend
+to zero proves \eqref{eq:upper} and both upper bounds in \eqref{eq:sharp}.
+
+For $p=2$ take $T,U\in\Emb_d(E,X)$. Write $T=VA$ and $U=WB$,
+where $A=(T^*T)^{1/2}$ and $B=(U^*U)^{1/2}$. These operators are
+invertible, so $V=TA^{-1}$ and $W=UB^{-1}$ are well-defined
+isometric embeddings. The isometry
+$Vx\mapsto Wx$ extends to $g\in G$ by completing orthonormal bases.
+Both $A$ and $B$ lie between $d^{-1}I$ and $dI$ in the self-adjoint
+order. Thus $\norm{gT-U}=\norm{A-B}\le d-d^{-1}$, and if $U=i_E$
+then $B=I$ gives $\norm{A-I}\le d-1$. On a line $E$ take $T=d i_E$
+and $U=d^{-1}i_E$ or $U=i_E$. The reverse triangle inequality gives
+the matching lower bounds for every $g$.
+
+In particular, the parenthetical bound $\varepsilon=\delta$ in \cite[Theorem~4.12(a), p.~441]{CFR} describes the approximation
+of one embedding by an exact isometry into $X$, as explained there.
+Indeed, $I_2(1+\delta)=\delta$. For the two embeddings in the action
+on p.~440, the line example gives the sharp value
+$D_2(1+\delta)=1+\delta-(1+\delta)^{-1}>\delta$ for $\delta>0$.
+Both bounds are independent of dimension.
+
+\section{How sparse rows separate the orbits}
+
+\begin{lemma}\label{lem:disjoint}
+If $p\ne2$, every linear isometry of $X$ into itself preserves
+disjointness of supports up to null sets.
+\end{lemma}
+\begin{proof}
+For scalars $u,v$ put $q=p/2$. When $q>1$,
+\[
+ \tfrac12\big(|u+v|^p+|u-v|^p\big)
+ \ge (|u|^2+|v|^2)^q\ge |u|^p+|v|^p .
+\]
+The first inequality uses convexity and the parallelogram identity.
+When $q<1$ both inequalities reverse. In either case the second is
+strict if $uv\ne0$, and both are equalities if $uv=0$. Integration
+shows that disjointness of $f,h$ is equivalent to
+\[
+ \norm{f+h}_p^p+\norm{f-h}_p^p=2\norm{f}_p^p+2\norm{h}_p^p .
+\]
+A linear isometry preserves this identity.
+\end{proof}
+
+Fix $1\le k\le n$. A row $z\in\{-1,0,1\}^n$ will have exactly $k$
+nonzero coordinates. Given a finite family $A$ of such rows $z_i$ with
+positive weights $w_i$ summing to one, partition $[0,1]$ into intervals
+$J_i$ of lengths $w_i$, ignoring endpoints. For $a\in\F^n$ put
+$z\cdot a=\sum_{j=1}^n z_j a_j$. We use $A$ also for the map
+from $\F^n$ into $X$ given by
+\[
+ Aa=\sum_i (z_i\cdot a)\mathbf 1_{J_i},\qquad
+ Q_A(a)=\norm{Aa}_p^p=\sum_i w_i|z_i\cdot a|^p.
+\]
+For two such families $A,B$ assume, for some $0<\eta<1$, that
+\begin{equation}\label{eq:overlap}
+ |\supp z\cap\supp y|<\eta k
+ \qquad\text{for every row $z$ of $A$ and every row $y$ of $B$.}
+\end{equation}
+
+\begin{lemma}\label{lem:separate}
+Suppose $p\ne2$, \eqref{eq:overlap} holds and $B$ is injective.
+On $E=B\F^n$ define $T(Ba)=sAa$, $U(Ba)=hBa$ with $s,h>0$. Then
+\[
+ \Delta(T,U)^p\ge (1-\eta)(s^p+h^p).
+\]
+\end{lemma}
+\begin{proof}
+Fix $g\in G$. By Lemma~\ref{lem:disjoint} the functions
+$g\mathbf 1_{J_i}$ have pairwise disjoint supports. Put
+$\alpha=\sum_i g\mathbf 1_{J_i}=g\mathbf 1_{[0,1]}$, so
+$\int|\alpha|^p=1$. Almost everywhere, the vector with entries
+$(gAe_j)(t)$, for the standard basis vectors $e_j$, is
+$\alpha(t)z$ for a row $z$ of $A$. Where $\alpha(t)=0$, any row suffices. The vector with entries $(Be_j)(t)$
+is a row $y$ of $B$. Counting just the coordinates belonging to one
+support alone gives
+\[
+ \sum_{j=1}^n |s\alpha(t)z_j-hy_j|^p
+ \ge (1-\eta)k\big(s^p|\alpha(t)|^p+h^p\big).
+\]
+Integrating and using $\sum_j\norm{Be_j}_p^p=k$ yields
+\[
+ k\norm{gT-U}^p\ge\sum_j\norm{(gT-U)Be_j}_p^p
+ \ge (1-\eta)k(s^p+h^p).
+\]
+This holds uniformly in $g$.
+\end{proof}
+
+\section{Two discretizations of the same moment}
+
+Fix $0<\eta<1$ and set
+\[
+ \rho=4^{-1/\eta},\qquad k=\lfloor\rho n\rfloor,\qquad
+ \beta=\rho\log 2 .
+\]
+We take $n$ large enough that $k\ge1$. Choose a random row $Z$
+by taking a uniform $k$-element support and independent uniform
+signs on it. Put $Q(a)=\E|Z\cdot a|^p$. On $\norm{a}_\infty=1$,
+\begin{equation}\label{eq:moment}
+ k/n\le Q(a)\le k^p .
+\end{equation}
+Indeed, a coordinate of modulus one belongs to the support with
+probability $k/n$. Given that it belongs, averaging over its sign
+gives at least one by convexity, since
+$(|b+u|^p+|b-u|^p)/2\ge |u|^p$. The upper bound is immediate.
+
+For a fixed $k$-element set $S$ and an independent uniform $k$-element
+set $S'$, write $m=\lceil\eta k\rceil$. The chance that $S'$ contains
+a prescribed $m$-element subset of $S$ is
+$\prod_{j=0}^{m-1}(k-j)/(n-j)\le\rho^m$. Hence
+\begin{equation}\label{eq:tail}
+ \Pr\{|S\cap S'|\ge\eta k\}
+ \le \binom{k}{m}\rho^m\le 2^k\rho^{\eta k}=2^{-k}.
+\end{equation}
+
+\begin{lemma}\label{lem:sample}
+For all sufficiently large $n$ there exist two families $A,B$
+satisfying \eqref{eq:overlap} and, for $C=A,B$,
+\begin{equation}\label{eq:approx}
+ (1-\tau)Q(a)\le Q_C(a)\le(1+\tau)Q(a)
+ \quad(a\in\F^n),\qquad \tau=\exp(-\beta n/9).
+\end{equation}
+\end{lemma}
+
+The approximation step uses the standard sampling and net method
+of discretizing finite-dimensional $L_p$ norms, as in the proof of
+\cite[Proposition~4]{Sch}. For the real $L_1$ case see also the
+geometric formulation in terms of zonoids in \cite{BLM}.
+Here the sample size must also keep every pair of supports from
+opposite families within \eqref{eq:overlap}.
+
+\begin{proof}
+Draw two independent samples of $N=\lceil\exp(\beta n/3)\rceil$
+independent copies of $Z$, assigning each occurrence weight $1/N$.
+By \eqref{eq:tail} the chance that \eqref{eq:overlap} fails is
+at most $N^2 2^{-k}$, which tends to zero since
+$k\log 2\ge\beta n-\log 2$.
+
+We record the concentration estimate we need. For independent copies
+$Y_i$ of $Y\in[0,M]$, with $M>0$, and $u>0$,
+\begin{equation}\label{eq:concentration}
+ \Pr\left\{\left|N^{-1}\sum_iY_i-\E Y\right|\ge u\right\}
+ \le 2\exp\big(-Nu^2/(2M^2)\big).
+\end{equation}
+Indeed, with an independent copy $Y'$ and any real $v$, Jensen's
+inequality and symmetry give
+\[
+ \E e^{v(Y-\E Y)}\le\E e^{v(Y-Y')}
+ =\E\cosh(v(Y-Y'))\le e^{v^2M^2/2}.
+\]
+The last inequality follows termwise from $(2j)!\ge 2^j j!$.
+Multiply the bounds for the independent variables and apply Markov's
+inequality with $v=u/M^2$ and $v=-u/M^2$ for the two tails.
+
+On the unit ball for $\norm{\cdot}_\infty$, every function
+$a\mapsto |z\cdot a|^p$ is $pk^p$-Lipschitz in that norm, since
+$|z\cdot(a-b)|\le k\norm{a-b}_\infty$ and the derivative of
+$t^p$ on $(0,k)$ is bounded by $pk^{p-1}$. Thus $Q$ and each $Q_C$
+have the same Lipschitz bound. Take an $\ell_\infty$-net $\mathcal N$
+of the unit sphere, with centers on the sphere and mesh
+\[
+ \gamma=\frac{\tau(k/n)}{4pk^p}.
+\]
+A maximal $\gamma$-separated set suffices. The disjoint open balls
+of radius $\gamma/2$ about its points lie in the ball of radius
+$1+\gamma/2$, so $|\mathcal N|\le(1+2/\gamma)^{2n}$ over either
+field. Its logarithm is $O_{p,\eta}(n^2)$.
+
+Apply \eqref{eq:concentration} at every net point with
+$Y=|Z\cdot a|^p$, $M=k^p$ and $u=\tau k/(2n)$. For the two samples
+together the probability of any failure is at most
+\[
+ 4|\mathcal N|\exp\left(-\frac{N\tau^2(k/n)^2}{8k^{2p}}\right).
+\]
+This tends to zero because $N\tau^2\ge\exp(\beta n/9)$ and
+$k/n\to\rho>0$. Off the net, on the sphere, the error is at most
+$u+2pk^p\gamma=\tau k/n\le\tau Q(a)$ by \eqref{eq:moment}.
+Homogeneity extends the estimate to all $a$. Both desired events
+therefore hold together with positive probability.
+\end{proof}
+
+\begin{lemma}\label{lem:even}
+If $p$ is an even integer, then for all sufficiently large $n$ one
+can achieve \eqref{eq:overlap} with $Q_A=Q_B=Q$.
+\end{lemma}
+\begin{proof}
+For each row $z$ form the vector in $\R^{n^p}$ with entries
+$z_{j_1}\cdots z_{j_p}$ indexed by ordered $p$-tuples. Its mean is
+a convex combination of at most $n^p+1$ such vectors. Indeed, if
+there are more positive weights, an affine dependence gives real
+coefficients summing to zero, with zero vector sum when used as
+coefficients of the vectors. Subtract a positive multiple of this
+nonzero dependence from the weights until a first weight vanishes.
+Iteration proves the assertion.
+
+Use the resulting rows and weights for $A$. For $p=2\ell$ the expansion
+of $(z\cdot a)^\ell(z\cdot\overline a)^\ell$ shows that $Q_A=Q$ over both
+fields. Apply a single uniform random permutation of the $n$
+coordinates to every row of $A$, retaining the weights, to obtain
+$B$. Permutation invariance gives $Q_B=Q$. For each pair of indices,
+the support of the first row in $A$ is fixed and that of the second
+row in $B$ is uniform. By \eqref{eq:tail} the probability that any
+pair violates \eqref{eq:overlap} is at most $(n^p+1)^2 2^{-k}$,
+which tends to zero.
+\end{proof}
+
+\section{The sharp lower bounds}
+
+Assume $p\ne2$. Choose the families above with $0\le\tau\le1/2$,
+using $\tau=0$ in the exact case. Both maps are injective by
+\eqref{eq:moment} and \eqref{eq:approx}. Put
+\[
+ b=\left(\frac{1-\tau}{1+\tau}\right)^{1/p},\qquad
+ E=B\F^n,\qquad T(Ba)=dbAa,\qquad U(Ba)=hBa,
+\]
+where $h=1$ or $d$. By \eqref{eq:approx},
+$b\norm{Ba}_p\le\norm{Aa}_p\le b^{-1}\norm{Ba}_p$.
+Thus $T$ has lower and upper bounds $db^2$ and $d$.
+Whenever $d\ge1+4\tau$ we have
+\[
+ b^{-1}\le\frac{1+\tau}{1-\tau}\le1+4\tau\le d,
+ \qquad db^2\ge d^{-1}.
+\]
+Hence $T,U\in\Emb_d(E,X)$, and Lemma~\ref{lem:separate} gives
+\begin{equation}\label{eq:lower}
+ \Delta(T,U)^p\ge (1-\eta)(d^p b^p+h^p).
+\end{equation}
+
+For fixed $d>1$, Lemma~\ref{lem:sample} allows $n\to\infty$ with
+$b\to1$ and $d\ge1+4\tau$ eventually. Taking $h=d$ and $h=1$
+in turn and letting $\eta\downarrow0$ gives both lower bounds in
+\eqref{eq:sharp}. For even $p\ge4$ the same argument at $d=1$
+uses Lemma~\ref{lem:even} with $b=1$. Together with the preceding
+upper bounds and the known exact case for non-even $p$, this proves
+Theorem~\ref{thm:main}.
+
+Finally, given $r<2^{1/p}$ choose $\eta$ so that
+$(2(1-\eta))^{1/p}>r$. With the resulting $\beta$ take
+$c=\beta/10$ and $d=1+\exp(-cn)$. Then
+$\exp(-cn)/\tau=\exp(\beta n/90)\to\infty$ in
+Lemma~\ref{lem:sample}. For all sufficiently large $n$ the construction
+applies and the $p$th root of the right side of \eqref{eq:lower}
+with $h=1$ exceeds $r$. Since $\dim E=n$, this proves
+Theorem~\ref{thm:rate}, using \eqref{eq:exact} for its last assertion.
+
+\appendix
+\section{A fourth-moment proof at the real endpoint}\label{sec:lean}
+
+Here is the argument used in the Lean formalization. We compare the entire
+sign cube with a short list of its vertices. The same fourth-moment estimate
+controls the relative error of sampling and the fraction of the cube close
+to any of the sampled lines.
+
+\begin{theorem}
+Let \(X=L_1([0,1],\mathbb R)\) with Lebesgue measure. For each \(\delta>0\)
+there are a finite-dimensional subspace \(E\subset X\) and linear maps
+\(T,U:E\to X\) such that
+\[
+ (1+\delta)^{-1}\|z\|_1\le \|Sz\|_1\le (1+\delta)\|z\|_1
+ \qquad(z\in E,\ S\in\{T,U\}),
+\]
+yet \(\|g\circ T-U\|\ge 1/4\) for every surjective linear isometry
+\(g:X\to X\). Thus \(\varepsilon=1/8\) witnesses failure of the stable Fra\"iss\'e property.
+\end{theorem}
+
+\begin{proof}
+Fix an integer \(q>16(1+\delta)/\delta\) and put \(n=96q^2\),
+\(N=q^2n\), so \(96N=n^2\). All expectations below are uniform averages
+over finite sets. For \(b\in C=\{-1,1\}^n\) and \(x\in\mathbb R^n\) put
+\(f_b(x)=|b\cdot x|\) and \(M(x)=\mathbb E_b f_b(x)\).
+
+\smallskip\noindent
+\emph{Moments.}
+In the expansion of a power of \(b\cdot x\), flipping one sign cancels
+every monomial in which that sign has odd exponent. Hence
+\[
+ \mathbb E_b (b\cdot x)^2=\|x\|_2^2,\qquad
+ \mathbb E_b (b\cdot x)^4=\sum_j x_j^4+6\sum_{j<k}x_j^2x_k^2
+ \le 3\|x\|_2^4.
+\]
+For \(u\ge0\) we have
+\(u^4+4u-4u^2=(u^2-2u)^2+4u(u-1)^2\ge0\).
+Applying this to \(u=f_b(x)\) for unit \(x\) gives \(4M(x)\ge4-3=1\).
+By homogeneity, \(M(x)\ge\|x\|_2/4\) everywhere.
+
+\smallskip\noindent
+\emph{Contraction.}
+For any fixed list \(s=(s_1,\ldots,s_N)\in C^N\) and any choice
+of vectors \(y_\sigma\) in the Euclidean unit ball indexed by
+\(\sigma\in\{-1,1\}^N\), we claim
+\[
+ \left|\mathbb E_\sigma\sum_i\sigma_i f_{s_i}(y_\sigma)\right|
+ \le B,\qquad B=\sqrt{Nn}.
+\]
+For the upper bound, remove the absolute values in the functions one
+coordinate at a time. Pair sign sequences differing only at \(i\), with
+chosen vectors \(x,y\) on the positive and negative sides respectively.
+Writing \(u=s_i\cdot x\), \(v=s_i\cdot y\), their joint contribution at
+\(i\) is \(|u|-|v|\le\max\{u-v,v-u\}\). After removing the absolute
+value, keep or exchange the two vectors to attain this maximum. All other
+coordinates contribute the same total for the pair. Repeating and applying Cauchy--Schwarz gives an
+upper bound of
+\[
+ \mathbb E_\sigma\Big\|\sum_i\sigma_i s_i\Big\|_2
+ \le\Big(\mathbb E_\sigma\Big\|\sum_i\sigma_i s_i\Big\|_2^2\Big)^{1/2}
+ =\sqrt{Nn}.
+\]
+Applying the upper bound to \(y_{-\sigma}\) gives the lower bound.
+
+\smallskip\noindent
+\emph{Symmetrization and sampling.}
+Set \(D_s(x)=\sum_i f_{s_i}(x)-NM(x)\). For every choice of unit-ball
+vectors \(x_s\), take independent uniform lists \(s,t\in C^N\). For a sign
+sequence \(\sigma\), let \(s^\sigma\) be the first list after exchanging
+\(s_i,t_i\) wherever \(\sigma_i=-1\). This exchange preserves the joint law,
+so averaging over independent signs gives
+\begin{align*}
+ \mathbb E_s D_s(x_s)
+ &=\mathbb E_{s,t}\sum_i\big(f_{s_i}(x_s)-f_{t_i}(x_s)\big)\\
+ &=\mathbb E_{s,t}\mathbb E_\sigma\sum_i\sigma_i
+   \big(f_{s_i}(x_{s^\sigma})-f_{t_i}(x_{s^\sigma})\big).
+\end{align*}
+For fixed \(s,t\), contraction bounds the absolute value of the inner
+average by \(2B\). Consequently some list \(s\) satisfies
+\(|D_s(x)|\le4B\) on the whole ball. Otherwise, since \(D_s(0)=0\), we
+could choose \(x_s,y_s\) there with \(D_s(x_s)-D_s(y_s)>4B\) for every
+list, contradicting the average bounds for the two choices. Fix a list satisfying the uniform bound. For unit
+\(x\), the error after division by \(N\) is at most
+\(4/q\le\delta M(x)/(1+\delta)\). Scaling gives
+\[
+ (1+\delta)^{-1} M(x)\le N^{-1}\sum_i f_{s_i}(x)
+ \le(1+\delta)M(x)\qquad(x\in\mathbb R^n).
+\]
+
+\smallskip\noindent
+\emph{Hamming separation.}
+Let \(G\) consist of the vertices \(b\in C\) satisfying
+\(|s_i\cdot b|\le n/2\) for all \(i\). The union bound and the fourth moment give
+\[
+ \frac{|C\setminus G|}{|C|}
+ \le\sum_i\frac{\mathbb E_b(s_i\cdot b)^4}{(n/2)^4}
+ \le\frac{48N}{n^2}=\frac12.
+\]
+For \(b\in G\) the Hamming distance \(d\) from any \(s_i\) lies between
+\(n/4\) and \(3n/4\), since \(s_i\cdot b=n-2d\). Thus for all real \(a,t\),
+\[
+ \sum_k|a s_{ik}-t b_k|=(n-d)|a-t|+d|a+t|
+ \ge \tfrac n4(|a-t|+|a+t|)\ge\tfrac n2|t|.
+\]
+
+\smallskip\noindent
+\emph{The isometry orbit.}
+Use two partitions of \((0,1]\) into equal intervals, one indexed by
+\(C\) with indicators \(h_b\), the other by \(1,\ldots,N\) with indicators
+\(p_i\). Set
+\[
+ Jx=\sum_b(b\cdot x)h_b,\quad E=J(\mathbb R^n),\quad
+ U(Jx)=Jx,\quad T(Jx)=\sum_i(s_i\cdot x)p_i.
+\]
+Since \(\|Jx\|_1=M(x)\), the map \(J\) is injective, and \(\|T(Jx)\|_1=N^{-1}\sum_i f_{s_i}(x)\) gives
+the required inequalities. By Lemma~\ref{lem:disjoint}, the functions
+\(g p_i\) have pairwise disjoint supports up to null sets. Thus almost
+everywhere on the interval indexed by \(b\), the vector
+\(((g\circ T-U)(Je_k))_{k=1}^n\) takes the value \(a s_i-b\) for some
+\(i\) and real \(a\), allowing \(a=0\). Integrating the separation bound
+with \(t=1\) over the intervals indexed by \(G\) gives
+\[
+ \sum_k\|(g\circ T-U)(Je_k)\|_1\ge\frac n2\frac{|G|}{|C|}\ge\frac n4.
+\]
+Each \(Je_k\) has norm one, so one of these terms gives the asserted
+operator norm bound.
+\end{proof}
+
+\section*{Scope of the formalization}
+The accompanying Lean~4 project treats the real $L_1[0,1]$
+counterexample by the alternative argument in the appendix.
+For every $\delta>0$, \texttt{Stable.counterexample\_L1} gives a
+finite-dimensional subspace and two embeddings with norm bounds
+$[(1+\delta)^{-1},1+\delta]$ for which the operator norm error
+exceeds $\varepsilon=1/8$ for every surjective linear isometry.
+The conclusion is \texttt{Stable.not\_stable\_L1}.
+This suffices to refute the universal assertion in
+\cite[Problem~4.13]{CFR}. The sharp constants, the exponential
+estimate, the other exponents and the complex case are outside the
+scope of the formalization.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed all proofs, wrote the manuscript
+and the Lean code, and conducted the internal reviews.
+There has been no independent human verification.
+
+\begin{thebibliography}{5}
+\raggedright
+\bibitem{BLM}
+J.~Bourgain, J.~Lindenstrauss and V.~Milman,
+\emph{Approximation of zonoids by zonotopes},
+\href{https://doi.org/10.1007/BF02392835}{Acta Math. \textbf{162}
+(1989), 73--141}.
+
+\bibitem{CFR}
+F.~Cabello S\'anchez, V.~Ferenczi and B.~Randrianantoanina,
+\emph{On Mazur rotations problem and its multidimensional versions},
+\href{https://doi.org/10.1007/s40863-021-00234-3}{S\~ao Paulo J.
+Math. Sci. \textbf{16} (2022), 406--458},
+\href{https://www.ime.usp.br/~ferenczi/cfr.pdf\#page=37}{Problem~4.13}.
+
+\bibitem{FLMT}
+V.~Ferenczi, J.~L\'opez-Abad, B.~Mbombo and S.~Todorcevic,
+\emph{Amalgamation and Ramsey properties of $L_p$ spaces},
+\href{https://doi.org/10.1016/j.aim.2020.107190}{Adv. Math.
+\textbf{369} (2020), 107190}.
+Numbering follows \href{https://arxiv.org/abs/1903.05504v3}
+{arXiv:1903.05504v3}.
+
+\bibitem{GKL}
+G.~Godefroy, N.~J.~Kalton and D.~Li,
+\emph{Operators between subspaces and quotients of $L^1$},
+Indiana Univ. Math. J. \textbf{49} (2000), 245--286.
+See \href{https://arxiv.org/abs/math/9902007v1}{arXiv:math/9902007v1},
+Theorem~V.1.
+
+\bibitem{Sch}
+G.~Schechtman,
+\emph{More on embedding subspaces of $L_p$ in $\ell_r^n$},
+\href{https://www.numdam.org/item/CM_1987__61_2_159_0/}
+{Compositio Math. \textbf{61} (1987), 159--169}, Proposition~4.
+\end{thebibliography}
+\end{document}
