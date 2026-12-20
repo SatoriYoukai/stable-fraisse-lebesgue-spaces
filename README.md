@@ -1,9 +1,9 @@
-# The stable Fraïssé property of Lebesgue spaces
+# Sharp orbit distances in $L_p[0,1]$ and the stable Fraïssé property
 
 Siyuan Li
 
 The [paper](main.pdf) and its [LaTeX source](main.tex) answer
-[Problem 4.13 of Cabello Sánchez, Ferenczi and Randrianantoanina](https://www.ime.usp.br/~ferenczi/cfr.pdf#page=37).
+[Problem 4.13 of Cabello Sánchez, Ferenczi and Randrianantoanina](https://arxiv.org/pdf/2012.08344v2#page=39).
 Over either the real or the complex field, the only stable Fraïssé
 space among $L_p[0,1]$ for $1\le p<\infty$ is $L_2$.
 

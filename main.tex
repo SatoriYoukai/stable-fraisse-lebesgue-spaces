@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=29mm]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdfauthor={Siyuan Li},pdftitle={The stable Fra\"iss\'e property of Lebesgue spaces}}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Sharp orbit distances in Lp[0,1] and the stable Fra\"iss\'e property}}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -14,26 +14,37 @@
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\Emb}{\operatorname{Emb}}
-\title{The stable Fra\"iss\'e property of Lebesgue spaces}
+\title{Sharp orbit distances in $L_p[0,1]$\\ and the stable Fra\"iss\'e property}
 \author{Siyuan Li}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Among the real or complex spaces $L_p[0,1]$, $1\le p<\infty$, only
-$L_2$ is stable Fra\"iss\'e. This answers Problem~4.13 of Cabello
-S\'anchez, Ferenczi and Randrianantoanina. For $p\ne2$ and $d>1$,
-the supremal operator norm distance between the isometry group orbits
-of two linear embeddings of a common finite-dimensional subspace with
-norm bounds $[d^{-1},d]$ is $2^{1/p}d$. Fixing one embedding to be the
-inclusion gives $(1+d^p)^{1/p}$. For every $r<2^{1/p}$ the latter
-distance can exceed $r$ in dimension $n$ even with $d-1$ exponentially
-small in $n$. We construct two families of sparse sign vectors that
-give almost identical norms while every vector in one family has
-little support in common with every vector in the other.
+The stable Fra\"iss\'e property asks whether two near-isometric
+embeddings of the same finite-dimensional subspace can be made close
+by a surjective linear isometry of the ambient space, with a distortion
+threshold independent of the dimension. Among real or complex
+$L_p[0,1]$, $1\le p<\infty$, only $L_2$ has this property, answering
+Problem~4.13 of Cabello S\'anchez, Ferenczi and Randrianantoanina.
+For $p\ne2$ and $d>1$, if both embeddings change each norm by a factor in $[d^{-1},d]$,
+the supremum of their orbit distance in operator norm is $2^{1/p}d$.
+With one embedding fixed to be the inclusion, it is $(1+d^p)^{1/p}$.
+In the latter setting, every $r<2^{1/p}$ can be exceeded in every
+sufficiently large dimension $n$ with $d-1$ exponentially small in $n$.
+The construction uses two families of sparse sign vectors that
+induce nearly identical norms, with small support intersections
+for every pair of vectors drawn from different families.
 \end{abstract}
 
 \section{The orbit distance}
+
+For $1\le p<\infty$ with $p\notin\{4,6,8,\ldots\}$, the ordinary
+Fra\"iss\'e property of $L_p[0,1]$ gives a distortion threshold for
+each target error and each dimension \cite[Example~2.4 and Theorem~4.1]{FLMT}.
+Below that threshold an ambient isometry brings two embeddings of
+the same subspace within the target error. Cabello S\'anchez, Ferenczi
+and Randrianantoanina asked whether a single threshold works in every
+dimension \cite[Problem~4.13]{CFR}.
 
 Fix $\F=\R$ or $\mathbb C$ and let $X=L_p([0,1],\lambda;\F)$ with
 Lebesgue measure and $1\le p<\infty$. Let $G$ be the group of
@@ -50,7 +61,9 @@ $T,U:E\to X$ is
 \[
  \Delta(T,U)=\inf_{g\in G}\norm{gT-U}.
 \]
-We study the two suprema
+To measure the error uniformly over all finite-dimensional domains, we
+take the supremum of the orbit distance. We also take the supremum
+with the second embedding fixed to the inclusion. These give
 \[
  D_p(d)=\sup_{E,T,U}\Delta(T,U),\qquad
  I_p(d)=\sup_{E,T}\Delta(T,i_E),
@@ -60,11 +73,10 @@ where $T,U\in\Emb_d(E,X)$ and $E$ runs over all such subspaces.
 The space $X$ is stable Fra\"iss\'e if for every $\varepsilon>0$
 there exists $\delta>0$ such that for every $E$ and every
 $T,U\in\Emb_{1+\delta}(E,X)$ there is $g\in G$ satisfying
-$\norm{gT-U}\le\varepsilon$ \cite[pp.~408, 440, 442]{CFR}.
+$\norm{gT-U}\le\varepsilon$ \cite[pp.~440, 442]{CFR}.
 Equivalently, $D_p(d)\to0$ as $d\downarrow1$.
 Indeed, to pass from the infimum to an actual $g$, use the bound
-$D_p(d)<\varepsilon$. The ordinary Fra\"iss\'e property allows
-$\delta$ to depend also on $\dim E$.
+$D_p(d)<\varepsilon$.
 
 \begin{theorem}\label{thm:main}
 Over either field, for $p\ne2$ and $d>1$ one has
@@ -89,14 +101,23 @@ $\Delta(T,i_E)>r$. If $p$ is not an even integer, these maps satisfy
 \]
 \end{theorem}
 
-Thus the answer to \cite[Problem~4.13]{CFR} is negative for each
-exponent in the question other than $2$, as listed in the restatement
-\cite[Problem~5.25]{CFR}. Theorem~\ref{thm:main} at
-$d=1$ for non-even $p$ follows from the ordinary Fra\"iss\'e theorem
+For $p\ne2$, the limit of $I_p(d)$ as $d\downarrow1$ is already
+positive, so comparison with the inclusion suffices to disprove
+stability. The Hilbert case is positive, as was known
+\cite[Theorem~4.12(a) and p.~442]{CFR}. The restatement in
+\cite[Problem~5.25]{CFR} singles out the exponents $p\ne2$ from the
+original question.
+Lusky had already shown that for even integers $p\ge4$, some
+pairs of exact embeddings cannot be brought arbitrarily close by
+an ambient isometry \cite[p.~6]{FLMT}. Theorem~\ref{thm:main} gives
+the sharp distance in that exact case as well.
+
+For non-even $p$, both suprema jump at $d=1$. The endpoint value zero
+in Theorem~\ref{thm:main} follows from the ordinary Fra\"iss\'e theorem
 of Ferenczi, L\'opez-Abad, Mbombo and Todorcevic
-\cite[Theorem~4.1]{FLMT}, applied to two exact embeddings with
-arbitrarily small tolerance. In particular, for these $p$ and each $E$,
-the orbit of $i_E$ is dense in $\Emb_1(E,X)$. Consequently
+\cite[Theorem~4.1]{FLMT}, applied with arbitrarily small tolerance to
+exact embeddings of a fixed $E$. In particular, for these $p$ and each
+$E$, the orbit of $i_E$ is dense in $\Emb_1(E,X)$. Consequently
 \begin{equation}\label{eq:exact}
  \Delta(T,i_E)=\inf_{g\in G}\norm{T-g^{-1}i_E}
               =\inf_{J\in\Emb_1(E,X)}\norm{T-J}.
@@ -113,14 +134,18 @@ A restriction argument would require a single finite-dimensional
 restriction that works simultaneously against all comparison maps.
 We construct the finite-dimensional domains directly.
 
-The key is to approximate the $p$th power of a norm on $\F^n$ twice
-by weighted sums of $|f|^p$ for sparse linear forms $f$. The supports of
-any two forms from opposite sums have small intersection. To realize
-each sum in $L_p$, assign each form its own subinterval. An ambient
-isometry can change where a form occurs and multiply it by a scalar.
-For $p\ne2$, almost every point still carries at most one form. This gives a lower
-bound on the sum of the $p$th powers of the errors on the $n$
-coordinate vectors, independently of the isometry.
+For the upper bound we move one image by an ambient isometry.
+After discarding small tails, the two images are disjointly supported.
+For the lower bound,
+we approximate the same $p$th moment on $\F^n$ by two weighted sums
+of $|f|^p$ for sparse linear forms $f$, with small support intersections
+between forms from different sums. Assigning each form its own
+interval realizes the sums as $p$th powers of $L_p$ norms. For
+$p\ne2$, an ambient isometry preserves disjointness of the interval
+indicators, so almost every point still carries a scalar multiple of
+a single form. Summing the error over the coordinates belonging to
+only one of the two forms at that point yields a bound that holds
+for every ambient isometry.
 
 \section{Upper bounds and the Hilbert case}
 
@@ -164,7 +189,7 @@ on p.~440, the line example gives the sharp value
 $D_2(1+\delta)=1+\delta-(1+\delta)^{-1}>\delta$ for $\delta>0$.
 Both bounds are independent of dimension.
 
-\section{How sparse rows separate the orbits}
+\section{A lower bound from sparse supports}
 
 \begin{lemma}\label{lem:disjoint}
 If $p\ne2$, every linear isometry of $X$ into itself preserves
@@ -222,7 +247,10 @@ support alone gives
  \sum_{j=1}^n |s\alpha(t)z_j-hy_j|^p
  \ge (1-\eta)k\big(s^p|\alpha(t)|^p+h^p\big).
 \]
-Integrating and using $\sum_j\norm{Be_j}_p^p=k$ yields
+Integrate this bound and compare the resulting sum with the
+operator norm. The input norms satisfy $\sum_j\norm{Be_j}_p^p=k$,
+since each row of $B$ has $k$ entries of modulus one and the
+interval lengths sum to one. Thus
 \[
  k\norm{gT-U}^p\ge\sum_j\norm{(gT-U)Be_j}_p^p
  \ge (1-\eta)k(s^p+h^p).
@@ -267,11 +295,13 @@ satisfying \eqref{eq:overlap} and, for $C=A,B$,
 \end{lemma}
 
 The approximation step uses the standard sampling and net method
-of discretizing finite-dimensional $L_p$ norms, as in the proof of
+for discretizing finite-dimensional $L_p$ norms, as in the proof of
 \cite[Proposition~4]{Sch}. For the real $L_1$ case see also the
 geometric formulation in terms of zonoids in \cite{BLM}.
-Here the sample size must also keep every pair of supports from
-opposite families within \eqref{eq:overlap}.
+We need a sample size large enough to approximate $Q$ on a fine net
+and small enough that all pairs from opposite samples satisfy
+\eqref{eq:overlap}. The exponential tail in \eqref{eq:tail} leaves
+room for both requirements.
 
 \begin{proof}
 Draw two independent samples of $N=\lceil\exp(\beta n/3)\rceil$
@@ -328,9 +358,12 @@ If $p$ is an even integer, then for all sufficiently large $n$ one
 can achieve \eqref{eq:overlap} with $Q_A=Q_B=Q$.
 \end{lemma}
 \begin{proof}
-For each row $z$ form the vector in $\R^{n^p}$ with entries
+For even $p$, the norm moment is a polynomial in the entries of
+the row, so finitely many monomial averages determine it. For each
+row $z$ form the vector in $\R^{n^p}$ with entries
 $z_{j_1}\cdots z_{j_p}$ indexed by ordered $p$-tuples. Its mean is
-a convex combination of at most $n^p+1$ such vectors. Indeed, if
+a convex combination of at most $n^p+1$ such vectors by
+Carath\'eodory's theorem. Indeed, if
 there are more positive weights, an affine dependence gives real
 coefficients summing to zero, with zero vector sum when used as
 coefficients of the vectors. Subtract a positive multiple of this
@@ -388,12 +421,14 @@ with $h=1$ exceeds $r$. Since $\dim E=n$, this proves
 Theorem~\ref{thm:rate}, using \eqref{eq:exact} for its last assertion.
 
 \appendix
-\section{A fourth-moment proof at the real endpoint}\label{sec:lean}
+\section{A fourth-moment proof for real \texorpdfstring{$L_1$}{L1}}\label{sec:lean}
 
-Here is the argument used in the Lean formalization. We compare the entire
-sign cube with a short list of its vertices. The same fourth-moment estimate
-controls the relative error of sampling and the fraction of the cube close
-to any of the sampled lines.
+The Lean formalization uses two averages over sign vectors, one
+over the whole sign cube and one over a sampled list. The fourth
+moment gives a lower bound on the full average, so a small absolute
+sampling error is also small relative to that average. It also
+shows that at least half of the cube stays far from every line
+through a sampled vertex.
 
 \begin{theorem}
 Let \(X=L_1([0,1],\mathbb R)\) with Lebesgue measure. For each \(\delta>0\)
@@ -478,14 +513,14 @@ list, contradicting the average bounds for the two choices. Fix a list satisfyin
 
 \smallskip\noindent
 \emph{Hamming separation.}
-Let \(G\) consist of the vertices \(b\in C\) satisfying
+Let \(C_0\) consist of the vertices \(b\in C\) satisfying
 \(|s_i\cdot b|\le n/2\) for all \(i\). The union bound and the fourth moment give
 \[
- \frac{|C\setminus G|}{|C|}
+ \frac{|C\setminus C_0|}{|C|}
  \le\sum_i\frac{\mathbb E_b(s_i\cdot b)^4}{(n/2)^4}
  \le\frac{48N}{n^2}=\frac12.
 \]
-For \(b\in G\) the Hamming distance \(d\) from any \(s_i\) lies between
+For \(b\in C_0\) the Hamming distance \(d\) from any \(s_i\) lies between
 \(n/4\) and \(3n/4\), since \(s_i\cdot b=n-2d\). Thus for all real \(a,t\),
 \[
  \sum_k|a s_{ik}-t b_k|=(n-d)|a-t|+d|a+t|
@@ -507,9 +542,9 @@ the required inequalities. By Lemma~\ref{lem:disjoint}, the functions
 everywhere on the interval indexed by \(b\), the vector
 \(((g\circ T-U)(Je_k))_{k=1}^n\) takes the value \(a s_i-b\) for some
 \(i\) and real \(a\), allowing \(a=0\). Integrating the separation bound
-with \(t=1\) over the intervals indexed by \(G\) gives
+with \(t=1\) over the intervals indexed by \(C_0\) gives
 \[
- \sum_k\|(g\circ T-U)(Je_k)\|_1\ge\frac n2\frac{|G|}{|C|}\ge\frac n4.
+ \sum_k\|(g\circ T-U)(Je_k)\|_1\ge\frac n2\frac{|C_0|}{|C|}\ge\frac n4.
 \]
 Each \(Je_k\) has norm one, so one of these terms gives the asserted
 operator norm bound.
@@ -547,7 +582,7 @@ F.~Cabello S\'anchez, V.~Ferenczi and B.~Randrianantoanina,
 \emph{On Mazur rotations problem and its multidimensional versions},
 \href{https://doi.org/10.1007/s40863-021-00234-3}{S\~ao Paulo J.
 Math. Sci. \textbf{16} (2022), 406--458},
-\href{https://www.ime.usp.br/~ferenczi/cfr.pdf\#page=37}{Problem~4.13}.
+\href{https://arxiv.org/pdf/2012.08344v2\#page=39}{Problem~4.13}.
 
 \bibitem{FLMT}
 V.~Ferenczi, J.~L\'opez-Abad, B.~Mbombo and S.~Todorcevic,
